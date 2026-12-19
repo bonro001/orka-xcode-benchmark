@@ -113,3 +113,25 @@ The primary Jenkins agent needs authenticated Orka CLI read access. Supply `ORKA
 Set `PRIMARY_CPU` and `PRIMARY_MEMORY_GIB` to the expected guest resources. Two-guest trials also require `PEER_CPU`, `PEER_MEMORY_GIB`, `PEER_SSH_ALIAS`, and `UI_SIMULATOR_UDID`. The peer needs a dedicated simulator, a host-key-verified SSH connection, and a clean checkout of the identical commit at the same absolute workspace path. Use a dedicated peer for a trial. The matrix checks guest sizing before timing. To change sizing between trials, provision fresh benchmark guests with the desired allocation and select their agent, simulator, and SSH parameters in Jenkins.
 
 The matrix archives the pair makespan, stage reports and test results, including the peer reports. Retain the Jenkins results before recycling trial guests.
+
+## Compare Orka with bare metal
+
+Measure completed two-job batches on both platforms. Compare **jobs per physical Mac-hour** at the best stable configuration on each platform. Also report each job's latency, each UI suite's duration, and all failures. For a successful two-job batch, jobs per host-hour is `7200 / makespan_seconds`.
+
+### Match the workload
+
+- Record the benchmark commit, pinned upstream commit, Xcode build, macOS build, simulator model and runtime build. Use the same commits and toolchain across the comparison.
+- Match the physical Macs by model, SoC, performance and efficiency core counts, RAM and storage class. Record the host configuration and the actual guest allocations separately. Record the node placements privately.
+- Run two complete jobs per trial. Use the same iteration and worker counts on both platforms. A qualification run uses one iteration and one worker. The measured matrix uses five iterations and one worker unless the comparison explicitly uses another fixed workload.
+- Start with the same pinned source staged, a dedicated booted simulator for each UI worker, and fresh DerivedData for every job. For two concurrent jobs on bare metal, give each job its own simulator UDID, job directory and DerivedData. Keep source checkout state constant.
+- Verify cache readiness before provisioning each Orka guest. Capture image-cache wait, guest boot, agent connection, simulator boot and any untimed warm-up separately. Use the same warm-up procedure for each measured configuration. If cold startup represents production, publish a second end-to-end result with those costs included.
+
+### Measure and report
+
+1. Qualify the complete workflow on every runner. Check that each job passes its native build, fixture build, 12 unit cases and all 30 UI cases. For repeated UI runs check every case ran the requested number of times. Save failures and skips with the results.
+2. Run bare-metal serial and concurrent schedules, and the Orka single-VM, concurrent complete-job and split schedules. Compare equal allocations first, then change CPU or memory distribution independently within the same total guest budget. Repeat each configuration for at least three successful trials and rotate trial order where practical.
+3. Start the batch timer immediately before dispatching the first measured build. Stop when the second successful job completes. Include split transfers and waits for a busy UI worker. Record split transfer time separately and confirm job 1 UI overlapped job 2 build from their timestamps.
+4. Save `pair.json`, stage `timing.json`, `tests.json`, `executions.json` when present, xcresults, Xcode logs and before/after memory and swap snapshots. Preserve raw trial results, including failures, on internal storage. Record summed XCTest case durations separately from Xcode wall time. For parallel test workers, label summed durations as case-seconds because they can overlap.
+5. Report per configuration the median and range of batch makespan, jobs per host-hour, both job completion times and UI wall time. Keep failed attempts visible and report the successful-trial count alongside the total attempts. A throughput win requires comparable hardware and workload plus acceptable per-job latency and test reliability.
+
+Use the local baseline above to qualify the workload. A platform comparison needs a measured bare-metal batch on comparable hardware.
