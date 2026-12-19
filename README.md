@@ -87,4 +87,17 @@ Xcode 27.2 (27B52) and an iPhone 17 simulator running iOS 27.2 (24B8117) were us
 | First full UI pass from relocated products | 7m 59s | 29 passed, one cart empty-state failure |
 | Final empty-cart and last-item removal tests, three repetitions each | 2m 14s | Six executions passed |
 
-The fixture now renders an explicit empty cart after the final item is removed. The two affected cases passed after that change. The complete final-revision UI pass, the five-iteration stress run and the live Orka handoff remain to be measured.
+The fixture now renders an explicit empty cart after the final item is removed. The two affected cases passed after that change.
+
+## Local baseline on December 18, 2026
+
+The native build and simulator fixture used fresh DerivedData on an Apple silicon Mac with macOS 27.2.1 (26B131) and Xcode 27.3 (27C47). The fixture tests used an iPhone 18 Pro simulator running iOS 27.3 (24C64).
+
+| Stage | Xcode wall time | Result |
+| --- | ---: | --- |
+| Clean upstream native build | 186.2 s | Passed |
+| Fixture build for testing | 4.4 s | Passed |
+| Unit suite | 19.5 s | 12 passed |
+| Full UI suite | 252.6 s | 30 passed |
+
+One UI worker ran each case once. The individual case durations in the XCTest result bundle totaled **234.2 s (3m 54s)**, excluding simulator boot and Xcode overhead outside the cases. Both suites finished with zero failures and zero skips. The five-iteration stress run and the live Orka handoff remain to be measured.
