@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.benchmark-tmp/
+ci-runs/
+local-runs/
+xcodebenchmark-source/
+xcuserdata/
+*.xcuserstate

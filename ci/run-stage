@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$repo"
+: "${BENCH_JOB:?BENCH_JOB is required}"
+: "${BENCH_SIM:?BENCH_SIM is required}"
+build_number=${BENCH_JOB#ci-runs/}
+case "$build_number" in
+    ''|*[!0-9]*) echo "Expected a numeric Jenkins build under ci-runs/" >&2; exit 2 ;;
+esac
+if [ "$BENCH_JOB" != "ci-runs/$build_number" ]; then
+    echo "Expected BENCH_JOB=ci-runs/<build number>" >&2
+    exit 2
+fi
+if [ -L ci-runs ] || [ -L "$BENCH_JOB" ]; then
+    echo "Refusing a symlinked run directory." >&2
+    exit 2
+fi
+
+mkdir -p .benchmark-tmp
+export TMPDIR="$repo/.benchmark-tmp" TMP="$repo/.benchmark-tmp" TEMP="$repo/.benchmark-tmp"
+export GIT_TERMINAL_PROMPT=0
+
+products="$BENCH_JOB/fixture/DerivedData/Build/Products"
+archive="$BENCH_JOB/ui-products.tar"
+
+case "${1:-}" in
+    fetch)
+        if [ "$(uname -m)" != "arm64" ]; then
+            echo "The benchmark requires an Apple silicon macOS agent." >&2
+            exit 2
+        fi
+        python3 --version
+        python3 benchmark.py preflight --device "$BENCH_SIM"
+        exec python3 benchmark.py fetch
+        ;;
+    preflight) exec python3 benchmark.py preflight --device "$BENCH_SIM" ;;
+    build)   exec python3 benchmark.py build --job "$BENCH_JOB" ;;
+    fixture) exec python3 benchmark.py fixture --job "$BENCH_JOB" --device "$BENCH_SIM" ;;
+    boot)    exec python3 benchmark.py boot --device "$BENCH_SIM" ;;
+    unit)    exec python3 benchmark.py unit --job "$BENCH_JOB" --device "$BENCH_SIM" ;;
+    ui)
+        exec python3 benchmark.py ui --job "$BENCH_JOB" --device "$BENCH_SIM" \
+            --workers "${BENCH_WORKERS:-1}" --iterations "${BENCH_ITERATIONS:-1}"
+        ;;
+    pack-ui)
+        test -f "$products/benchmark-build.json"
+        tar -cf "$archive" -C "$products" .
+        ;;
+    unpack-ui)
+        mkdir -p "$products"
+        tar -xf "$archive" -C "$products"
+        test -f "$products/benchmark-build.json"
+        ;;
+    cleanup)
+        rm -f "$archive"
+        for stage in native fixture; do
+            if [ ! -L "$BENCH_JOB/$stage" ]; then
+                rm -rf "$BENCH_JOB/$stage/DerivedData"
+            fi
+        done
+        ;;
+    *) echo "Unknown benchmark stage: ${1:-}" >&2; exit 2 ;;
+esac

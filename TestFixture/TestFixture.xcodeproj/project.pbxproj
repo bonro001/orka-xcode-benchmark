@@ -1,0 +1,438 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7838A537745C5D454686EA57 /* AppDelegate.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5F2EA2997C7EB214A3EECC26;
+		};
+		22136A573653BBD95CC4D223 /* Catalog.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DD487C73E05265276EEC9A9F;
+		};
+		BDCC330D379BEC8A958FD86A /* CatalogTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A4B643CBFA1C66ED064CEEF6;
+		};
+		FDC30DC0D3C6CE4DC16C7937 /* InventoryUITests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 83CFD0E54DD2D42EC775E611;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1BF58CBAC244312281ED253 /* FixtureUnitTests app proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 985959785319747668373CC6;
+			proxyType = 1;
+			remoteGlobalIDString = 87757CCF12811B981B8E49A3;
+			remoteInfo = TestFixture;
+		};
+		4084C58F45AFF12D6DF15C6A /* FixtureUITests app proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 985959785319747668373CC6;
+			proxyType = 1;
+			remoteGlobalIDString = 87757CCF12811B981B8E49A3;
+			remoteInfo = TestFixture;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1C659E6A0FAE5CE564BE1009 /* TestFixture.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = TestFixture.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5F2EA2997C7EB214A3EECC26 /* AppDelegate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+		DD487C73E05265276EEC9A9F /* Catalog.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Catalog.swift;
+			sourceTree = "<group>";
+		};
+		A139A6F8080C860B07CB41DB /* FixtureUnitTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = FixtureUnitTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A4B643CBFA1C66ED064CEEF6 /* CatalogTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CatalogTests.swift;
+			sourceTree = "<group>";
+		};
+		B1E7E00A86B3982E48976283 /* FixtureUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = FixtureUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		83CFD0E54DD2D42EC775E611 /* InventoryUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = InventoryUITests.swift;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0D04BFEB7D64B71C74FC925C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5F2EA2997C7EB214A3EECC26,
+				DD487C73E05265276EEC9A9F,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3462875A64EEB4F286EAF868 /* UnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				A4B643CBFA1C66ED064CEEF6,
+			);
+			path = UnitTests;
+			sourceTree = "<group>";
+		};
+		791C91B03E2E5042A74623CE /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				83CFD0E54DD2D42EC775E611,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		4EDC8BFAFC6BD936B849F38C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1C659E6A0FAE5CE564BE1009,
+				A139A6F8080C860B07CB41DB,
+				B1E7E00A86B3982E48976283,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EB814BE3CA3B78C0734C5605 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				0D04BFEB7D64B71C74FC925C,
+				3462875A64EEB4F286EAF868,
+				791C91B03E2E5042A74623CE,
+				4EDC8BFAFC6BD936B849F38C,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		87757CCF12811B981B8E49A3 /* TestFixture target */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01BBD8EC2881961877EA58C1;
+			buildPhases = (
+				781A08D633D82EDBC861341B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TestFixture;
+			productName = TestFixture;
+			productReference = 1C659E6A0FAE5CE564BE1009;
+			productType = "com.apple.product-type.application";
+		};
+		6D14ABB101AE7B2B5E4BBBC0 /* FixtureUnitTests target */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8FD70C8397AE756F6FEAAA9;
+			buildPhases = (
+				CD9228DD8D9E78145C804040,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5587778CD2EA5DA3356D38B4,
+			);
+			name = FixtureUnitTests;
+			productName = FixtureUnitTests;
+			productReference = A139A6F8080C860B07CB41DB;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C461A511F64CFEDEC61E6F71 /* FixtureUITests target */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1CA015E6C018C690FC5EB36D;
+			buildPhases = (
+				56F7A4804D96CDA45522A6B8,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E56241DE397A8AA4FB92EB46,
+			);
+			name = FixtureUITests;
+			productName = FixtureUITests;
+			productReference = B1E7E00A86B3982E48976283;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		985959785319747668373CC6 /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					C461A511F64CFEDEC61E6F71 = {
+						TestTargetID = 87757CCF12811B981B8E49A3;
+					};
+					6D14ABB101AE7B2B5E4BBBC0 = {
+						TestTargetID = 87757CCF12811B981B8E49A3;
+					};
+				};
+			};
+			buildConfigurationList = E7D1FE59799B28DD1744118E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = EB814BE3CA3B78C0734C5605;
+			productRefGroup = 4EDC8BFAFC6BD936B849F38C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				87757CCF12811B981B8E49A3,
+				6D14ABB101AE7B2B5E4BBBC0,
+				C461A511F64CFEDEC61E6F71,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		781A08D633D82EDBC861341B /* TestFixture Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7838A537745C5D454686EA57,
+				22136A573653BBD95CC4D223,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD9228DD8D9E78145C804040 /* FixtureUnitTests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDCC330D379BEC8A958FD86A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56F7A4804D96CDA45522A6B8 /* FixtureUITests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDC30DC0D3C6CE4DC16C7937,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5587778CD2EA5DA3356D38B4 /* FixtureUnitTests app dependency */ = {
+			isa = PBXTargetDependency;
+			target = 87757CCF12811B981B8E49A3;
+			targetProxy = A1BF58CBAC244312281ED253;
+		};
+		E56241DE397A8AA4FB92EB46 /* FixtureUITests app dependency */ = {
+			isa = PBXTargetDependency;
+			target = 87757CCF12811B981B8E49A3;
+			targetProxy = 4084C58F45AFF12D6DF15C6A;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		910A8C45C5207525BD6FB869 /* TestFixture Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.testfixture;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		2E41988E7AA5C242666F7274 /* TestFixture Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.testfixture;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Release;
+		};
+		C939F598A16DAA5210F1D030 /* FixtureUnitTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.fixtureunittests;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TestFixture.app/TestFixture";
+			};
+			name = Debug;
+		};
+		4CB61F9BE68EF97A33A57C97 /* FixtureUnitTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.fixtureunittests;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TestFixture.app/TestFixture";
+			};
+			name = Release;
+		};
+		2D109CF92E7006DFEBCA34DF /* FixtureUITests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.fixtureuitests;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				TEST_TARGET_NAME = TestFixture;
+			};
+			name = Debug;
+		};
+		2662153B9EBB8511CE56A483 /* FixtureUITests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.orka.fixture.fixtureuitests;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				TEST_TARGET_NAME = TestFixture;
+			};
+			name = Release;
+		};
+		E20609128BE34B268B1C1700 /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				SDKROOT = iphoneos;
+				ONLY_ACTIVE_ARCH = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				COMPILER_INDEX_STORE_ENABLE = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+			};
+			name = Debug;
+		};
+		06D9FAC4492C016BD6137653 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				SDKROOT = iphoneos;
+				ONLY_ACTIVE_ARCH = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				COMPILER_INDEX_STORE_ENABLE = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01BBD8EC2881961877EA58C1 /* TestFixture configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				910A8C45C5207525BD6FB869,
+				2E41988E7AA5C242666F7274,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B8FD70C8397AE756F6FEAAA9 /* FixtureUnitTests configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C939F598A16DAA5210F1D030,
+				4CB61F9BE68EF97A33A57C97,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1CA015E6C018C690FC5EB36D /* FixtureUITests configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D109CF92E7006DFEBCA34DF,
+				2662153B9EBB8511CE56A483,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7D1FE59799B28DD1744118E /* Project configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E20609128BE34B268B1C1700,
+				06D9FAC4492C016BD6137653,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 985959785319747668373CC6 /* Project object */;
+}

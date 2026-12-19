@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2720" version="1.7">
+  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="87757CCF12811B981B8E49A3" BuildableName="TestFixture.app" BlueprintName="TestFixture" ReferencedContainer="container:TestFixture.xcodeproj"/></BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.PosixSpawn" shouldUseLaunchSchemeArgsEnv="NO" disableMainThreadChecker="YES">
+    <Testables>
+      <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="6D14ABB101AE7B2B5E4BBBC0" BuildableName="FixtureUnitTests.xctest" BlueprintName="FixtureUnitTests" ReferencedContainer="container:TestFixture.xcodeproj"/></TestableReference>
+      <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C461A511F64CFEDEC61E6F71" BuildableName="FixtureUITests.xctest" BlueprintName="FixtureUITests" ReferencedContainer="container:TestFixture.xcodeproj"/></TestableReference>
+    </Testables>
+  </TestAction>
+  <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO">
+    <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="87757CCF12811B981B8E49A3" BuildableName="TestFixture.app" BlueprintName="TestFixture" ReferencedContainer="container:TestFixture.xcodeproj"/></BuildableProductRunnable>
+  </LaunchAction>
+</Scheme>
