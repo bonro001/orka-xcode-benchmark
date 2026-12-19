@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Verify the cache and prepared Jenkins guests, then run one trial."""
+
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+
+def required(name, pattern=r"\S+"):
+    value = os.environ.get(name, "")
+    if not re.fullmatch(pattern, value):
+        raise SystemExit(f"Supply a valid {name}.")
+    return value
+
+
+def output(command):
+    return subprocess.check_output(command, text=True).strip()
+
+
+def verify_size(run, cpu, memory, role):
+    actual_cpu = int(run(["sysctl", "-n", "hw.ncpu"]))
+    actual_memory = int(run(["sysctl", "-n", "hw.memsize"]))
+    if (actual_cpu, actual_memory) != (cpu, memory * 1024**3):
+        raise SystemExit(f"{role} guest does not match requested CPU and memory.")
+
+
+def main():
+    mode = required("BENCHMARK_MODE", "serial|independent|split")
+    number = required("BUILD_NUMBER", r"[0-9]+")
+    sim_pattern = r"(?i)[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}"
+    simulator = required("SIMULATOR_UDID", sim_pattern)
+    image = required("ORKA_IMAGE", r"[a-zA-Z0-9][a-zA-Z0-9_.:/@-]*")
+    node = required("ORKA_NODE", r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+    namespace = os.environ.get("ORKA_NAMESPACE", "")
+    cache = ["orka", "imagecache", "info", image, "-o", "json"]
+    if namespace:
+        cache += ["--namespace", required("ORKA_NAMESPACE", r"[a-z0-9][a-z0-9-]*")]
+    rows = [row for row in json.loads(output(cache)) if row.get("nodeName") == node]
+    if len(rows) != 1 or rows[0].get("state") != "Ready":
+        raise SystemExit("The exact image must report Ready on the trial node before benchmarking.")
+
+    positive = r"[1-9][0-9]*"
+    verify_size(output, int(required("PRIMARY_CPU", positive)),
+                int(required("PRIMARY_MEMORY_GIB", positive)), "Primary")
+    root = Path(__file__).resolve().parents[1]
+    os.chdir(root)
+    trial = root / "ci-runs" / number
+    command = ["python3", "run-pair.py", mode, str(trial), "--device", simulator,
+               "--ui-workers", required("UI_WORKERS", positive),
+               "--ui-iterations", required("UI_ITERATIONS", positive)]
+
+    if mode != "serial":
+        alias = required("PEER_SSH_ALIAS", r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+        peer_sim = required("UI_SIMULATOR_UDID", sim_pattern)
+        ssh = ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", alias]
+
+        def peer(args):
+            return output([*ssh, shlex.join(args)])
+
+        verify_size(peer, int(required("PEER_CPU", positive)),
+                    int(required("PEER_MEMORY_GIB", positive)), "Peer")
+        revision = output(["git", "rev-parse", "HEAD"])
+        if (peer(["git", "-C", str(root), "rev-parse", "HEAD"]) != revision
+                or peer(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"])):
+            raise SystemExit("Prepare a clean peer checkout at the same absolute path and commit.")
+        if mode == "independent":
+            peer(["python3", str(root / "benchmark.py"), "fetch"])
+        command += ["--peer", alias, "--peer-device", peer_sim]
+
+    subprocess.run(["python3", "benchmark.py", "fetch"], check=True)
+    try:
+        subprocess.run(command, check=True)
+    finally:
+        if mode != "serial" and (trial / "pair.json").is_file():
+            subprocess.run([
+                "rsync", "-a", "-e", "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes",
+                "--exclude=DerivedData/", f"{alias}:{trial}/", str(trial / "peer"),
+            ], check=True)
+
+
+if __name__ == "__main__":
+    main()

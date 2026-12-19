@@ -101,3 +101,15 @@ The native build and simulator fixture used fresh DerivedData on an Apple silico
 | Full UI suite | 252.6 s | 30 passed |
 
 One UI worker ran each case once. The individual case durations in the XCTest result bundle totaled **234.2 s (3m 54s)**, excluding simulator boot and Xcode overhead outside the cases. Both suites finished with zero failures and zero skips. The five-iteration stress run and the live Orka handoff remain to be measured.
+
+## Run matrix trials from Jenkins
+
+Select `BENCHMARK_MODE=serial`, `independent`, or `split` to run one two-job trial per Jenkins build. Repeat each configuration with a fresh Jenkins build number. Set `UI_ITERATIONS=5` and `UI_WORKERS=1` for the measured matrix. Select `qualification` for the original single-job pipeline.
+
+Before deploying benchmark guests, run `orka imagecache info` for the versioned image and verify that the target node reports `Ready`. On a cache miss, start `orka imagecache add` on the target node and wait for `Ready` before provisioning. Record provisioning time separately. Run an untimed qualification on newly prepared guests and use fresh DerivedData for measured runs.
+
+The primary Jenkins agent needs authenticated Orka CLI read access. Supply `ORKA_IMAGE`, `ORKA_NODE`, and, if needed, `ORKA_NAMESPACE` in Jenkins. The matrix stage rechecks that the image is ready on that node. Verify guest placement and image identity at provisioning. Keep infrastructure values and authentication in private Jenkins configuration.
+
+Set `PRIMARY_CPU` and `PRIMARY_MEMORY_GIB` to the expected guest resources. Two-guest trials also require `PEER_CPU`, `PEER_MEMORY_GIB`, `PEER_SSH_ALIAS`, and `UI_SIMULATOR_UDID`. The peer needs a dedicated simulator, a host-key-verified SSH connection, and a clean checkout of the identical commit at the same absolute workspace path. Use a dedicated peer for a trial. The matrix checks guest sizing before timing. To change sizing between trials, provision fresh benchmark guests with the desired allocation and select their agent, simulator, and SSH parameters in Jenkins.
+
+The matrix archives the pair makespan, stage reports and test results, including the peer reports. Retain the Jenkins results before recycling trial guests.

@@ -34,7 +34,7 @@ def main():
         parser.error("use positive worker and iteration counts, and a trial path without shell characters")
 
     def remote(command):
-        subprocess.run(["ssh", "-o", "BatchMode=yes", args.peer, shlex.join(command)], check=True)
+        subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", args.peer, shlex.join(command)], check=True)
 
     def run(stage, job=None, on_peer=False):
         command = ["python3", str(ROOT / "benchmark.py"), stage, "--device",
@@ -72,7 +72,7 @@ def main():
         products = trial / job / "fixture/DerivedData/Build/Products"
         remote(["mkdir", "-p", str(products)])
         begin = time.monotonic()
-        subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", str(products) + "/",
+        subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes", str(products) + "/",
                         f"{args.peer}:{products}/"], check=True)
         transfers[job] = time.monotonic() - begin
 
